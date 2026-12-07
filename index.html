@@ -1,3 +1,936 @@
----
-layout: home
----
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christian Lewis — Principal Architect · Enterprise AI & Security</title>
+  <meta name="description" content="Principal Architect at EVOTEK specializing in Enterprise AI Systems, Autonomous Agent Workflows, Quantitative Security Posture, and Scalable Data Architectures.">
+  <meta name="author" content="Christian Lewis">
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://acrlewis.github.io/">
+  <meta property="og:title" content="Christian Lewis — Principal Architect · Enterprise AI & Security">
+  <meta property="og:description" content="Enterprise AI Systems, Quantitative Security Posture, Autonomous Agents, and Scalable Data Architectures.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2308090a'/><path d='M8 10h5v12H8zm8 0h8v3h-5v1.5h4v3h-4v1.5h5V22h-8z' fill='%237170ff'/></svg>">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#08090a',
+            panel: '#0f1011',
+            surface: '#151619',
+            surfaceElevated: '#1c1d21',
+            borderSubtle: 'rgba(255, 255, 255, 0.08)',
+            borderMedium: 'rgba(255, 255, 255, 0.14)',
+            borderHighlight: 'rgba(255, 255, 255, 0.24)',
+            brand: {
+              DEFAULT: '#5e6ad2',
+              accent: '#7170ff',
+              hover: '#828fff',
+              subtle: 'rgba(113, 112, 255, 0.14)'
+            },
+            textMain: '#f7f8f8',
+            textBody: '#e2e5eb',
+            textMuted: '#a6adbb',
+            textDim: '#7a8290'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Linear Design System typography enhancements */
+    body {
+      background-color: #08090a;
+      color: #e2e5eb;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: 'cv01' on, 'ss03' on;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle background grid pattern */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Radial glow highlights */
+    .glow-indigo {
+      background: radial-gradient(circle at 50% 0%, rgba(94, 106, 210, 0.18) 0%, rgba(8, 9, 10, 0) 70%);
+    }
+
+    /* Card hover shine */
+    .card-hover {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      border-color: rgba(255, 255, 255, 0.20);
+      background-color: rgba(255, 255, 255, 0.04);
+      transform: translateY(-1px);
+    }
+
+    /* Monospace badge styling with accessible contrast */
+    .tag-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Toast animation */
+    #toast {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-textBody selection:bg-brand-accent/30 selection:text-white relative">
+
+  <!-- Background decorative canvas -->
+  <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-85 z-0"></div>
+  <div class="absolute top-0 left-0 right-0 h-[650px] glow-indigo pointer-events-none z-0"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 pointer-events-none flex items-center gap-3 px-4 py-2.5 rounded-md bg-[#191b20] border border-borderHighlight shadow-2xl text-textMain text-sm">
+    <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message" class="font-mono text-xs">Copied to clipboard</span>
+  </div>
+
+  <!-- Sticky Header Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-canvas/90 border-b border-borderSubtle">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Brand Identity -->
+      <a href="#overview" class="flex items-center gap-3 group text-left">
+        <div class="w-8 h-8 rounded-md bg-gradient-to-br from-[#242730] to-[#121316] border border-borderMedium flex items-center justify-center font-mono text-xs font-semibold text-textMain group-hover:border-brand-accent transition-colors">
+          CL
+        </div>
+        <div>
+          <div class="text-sm font-medium text-textMain tracking-tight group-hover:text-white transition-colors">Christian Lewis</div>
+          <div class="text-[11px] font-mono text-textMuted flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="text-zinc-300">Principal Architect · EVOTEK</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-textMuted">
+        <a href="#overview" class="hover:text-textMain transition-colors">Overview</a>
+        <a href="#pillars" class="hover:text-textMain transition-colors">Pillars</a>
+        <a href="#architectures" class="hover:text-textMain transition-colors">Architectures</a>
+        <a href="#tenets" class="hover:text-textMain transition-colors">AIDLC Tenets</a>
+        <a href="#matrix" class="hover:text-textMain transition-colors">Matrix</a>
+        <a href="#verification" class="hover:text-textMain transition-colors">GPG & Trust</a>
+      </nav>
+
+      <!-- Action items -->
+      <div class="flex items-center gap-3">
+        <button onclick="copyToClipboard('acrlewis1@gmail.com', 'Email copied: acrlewis1@gmail.com')" 
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono bg-white/[0.04] hover:bg-white/[0.09] border border-borderMedium hover:border-borderHighlight text-zinc-200 hover:text-white transition-all">
+          <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span>Email</span>
+        </button>
+
+        <a href="https://github.com/acrlewis" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono bg-brand/15 hover:bg-brand/25 border border-brand/40 hover:border-brand-accent/60 text-textMain transition-all">
+          <svg class="w-3.5 h-3.5 text-brand-accent" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>@acrlewis</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-10 pb-24 text-left">
+
+    <!-- HERO SECTION (2-Column Balanced Executive Layout) -->
+    <section id="overview" class="pt-6 pb-16 border-b border-borderSubtle">
+      
+      <!-- Operational Status Pill -->
+      <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-borderMedium bg-panel/90 text-xs font-mono text-zinc-300 mb-6 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium text-textMain">Principal Architect @ EVOTEK</span>
+        <span class="text-zinc-500">/</span>
+        <span class="text-zinc-300">Enterprise AI · Quantitative Security Posture · Data Systems</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Executive Narrative & CTAs (7 cols) -->
+        <div class="lg:col-span-7">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-textMain leading-[1.12] mb-6">
+            Architecting resilient AI systems, autonomous agent workflows, and quantitative security posture.
+          </h1>
+
+          <p class="text-base sm:text-lg text-textMuted leading-relaxed mb-6">
+            I lead enterprise engineering initiatives at <strong class="text-textMain font-medium">EVOTEK</strong>, architecting production multi-agent systems, mathematical AI security frameworks (NIST AI RMF, ISO/IEC 42001, OWASP LLM), high-throughput data platforms, and deterministic verification pipelines for global customers.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <a href="#architectures" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-brand hover:bg-brand-hover text-white text-xs font-mono font-medium transition-all shadow-lg shadow-brand/20">
+              <span>View Featured Architectures</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#tenets" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/[0.04] hover:bg-white/[0.09] border border-borderMedium hover:border-borderHighlight text-textMain text-xs font-mono font-medium transition-all">
+              <span>AIDLC Framework</span>
+            </a>
+            <a href="#verification" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-md text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>GPG Ed25519 Verified</span>
+            </a>
+          </div>
+
+          <!-- Quick Metadata Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-lg bg-white/[0.02] border border-borderSubtle">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-0.5">Location</div>
+              <div class="text-xs font-medium text-textMain">Denver, Colorado (UTC-7)</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-0.5">Core Stack</div>
+              <div class="text-xs font-medium text-textMain">TS · Python · Rust · NIM</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-0.5">Methodology</div>
+              <div class="text-xs font-medium text-textMain">AIDLC & Test-First Loops</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Executive Terminal & Architectural Snapshot (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-lg bg-panel border border-borderMedium overflow-hidden shadow-2xl">
+            <!-- Window header -->
+            <div class="px-4 py-2.5 bg-surface border-b border-borderSubtle flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <div class="text-[11px] font-mono text-zinc-400">evotek-architecture.telemetry</div>
+              <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+            </div>
+
+            <!-- Terminal metrics -->
+            <div class="p-5 font-mono text-xs space-y-3.5 bg-[#0b0c0e]">
+              <div class="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                <span class="text-zinc-400">ACTIVE STATUS</span>
+                <span class="text-emerald-400 font-semibold">PRODUCTION // VERIFIED</span>
+              </div>
+              <div>
+                <div class="text-zinc-400 text-[11px] mb-1">AI SECURITY POSTURE MODEL</div>
+                <div class="text-textMain font-medium">31 Controls · 17 Ecosystems · Bayesian Decay</div>
+              </div>
+              <div>
+                <div class="text-zinc-400 text-[11px] mb-1">REGULATORY COMPLIANCE</div>
+                <div class="text-textMain font-medium">NIST AI RMF · ISO 42001 · EU AI Act · OWASP LLM</div>
+              </div>
+              <div>
+                <div class="text-zinc-400 text-[11px] mb-1">CRYPTOGRAPHIC FABRIC</div>
+                <div class="text-textMain font-medium">MLS (RFC 9420) + Ed25519 GPG Signed</div>
+              </div>
+              <div>
+                <div class="text-zinc-400 text-[11px] mb-1">AGENTIC ORCHESTRATION</div>
+                <div class="text-textMain font-medium">Deterministic Tooling & Zero-Hallucination Gates</div>
+              </div>
+              <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+                <span class="text-zinc-400">PRACTICE LEADERSHIP</span>
+                <span class="text-brand-accent">EVOTEK Global Architecture</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE ARCHITECTURAL PILLARS -->
+    <section id="pillars" class="py-16 border-b border-borderSubtle">
+      <div class="mb-10">
+        <div class="tag-mono text-brand-accent uppercase tracking-wider mb-1">01 // Architectural Focus</div>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-textMain">Core Competencies & Engineering Strategy</h2>
+        <p class="text-textMuted text-sm sm:text-base max-w-2xl mt-1">
+          Transforming enterprise delivery through rigorous systems architecture, mathematical risk quantification, and autonomous agent orchestration.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Pillar 1 -->
+        <div class="p-6 rounded-lg bg-panel border border-borderSubtle card-hover">
+          <div class="w-9 h-9 rounded-md bg-brand-subtle border border-brand/40 flex items-center justify-center text-brand-accent mb-4">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-medium text-textMain mb-2">Enterprise AI Systems & Agentic Workflows</h3>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed mb-4">
+            Architecting production autonomous coding agents, multi-agent state machines, context-engineered retrieval, and human-in-the-loop approval topologies that replace brittle prompts with resilient, deterministic systems.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-borderSubtle">
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Multi-Agent State</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Context Engineering</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">NVIDIA NIM</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-6 rounded-lg bg-panel border border-borderSubtle card-hover">
+          <div class="w-9 h-9 rounded-md bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-4">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-medium text-textMain mb-2">Quantitative AI Security Posture & GRC</h3>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed mb-4">
+            Authoring calibrated mathematical risk decay algorithms, 31-control V/C/R taxonomies, and multi-framework compliance crosswalks spanning NIST AI RMF 1.0, ISO/IEC 42001, EU AI Act, and OWASP Top 10 for LLMs.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-borderSubtle">
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">NIST AI RMF 1.0</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">ISO/IEC 42001</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Bayesian Risk Decay</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-6 rounded-lg bg-panel border border-borderSubtle card-hover">
+          <div class="w-9 h-9 rounded-md bg-amber-500/10 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-4">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-medium text-textMain mb-2">High-Throughput Application Architecture</h3>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed mb-4">
+            Constructing modern cloud-native systems with Next.js App Router, React Server Components, TypeScript, Rust, and Go. Emphasizing zero-trust networking, multi-tenant row-level security (RLS), and resilient distributed topologies.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-borderSubtle">
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Next.js 16</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Multi-Tenant RLS</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Rust Privacy Core</span>
+          </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="p-6 rounded-lg bg-panel border border-borderSubtle card-hover">
+          <div class="w-9 h-9 rounded-md bg-cyan-500/10 border border-cyan-500/40 flex items-center justify-center text-cyan-400 mb-4">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-medium text-textMain mb-2">Enterprise Semantic Layers & NL-to-SQL</h3>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed mb-4">
+            Building semantic data compilation pipelines, pgvector-backed similarity indexes, enterprise ontologies, and deterministic NL-to-SQL translation engines that make unstructured and relational corporate data securely queryable.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-borderSubtle">
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">pgvector</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">Auto-Ontology</span>
+            <span class="tag-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300 font-medium">NL-to-SQL</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURED ARCHITECTURES & SYSTEMS -->
+    <section id="architectures" class="py-16 border-b border-borderSubtle">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="tag-mono text-brand-accent uppercase tracking-wider mb-1">02 // Architectures & Systems</div>
+          <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-textMain">Featured Production Artifacts</h2>
+          <p class="text-textMuted text-sm sm:text-base max-w-xl mt-1">
+            Engineered software systems, mathematical risk models, and agent architectures.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="inline-flex p-1 rounded-md bg-white/[0.03] border border-borderSubtle text-xs font-mono">
+          <button onclick="filterProjects('all')" id="filter-all" class="filter-btn px-3 py-1 rounded bg-white/[0.10] text-textMain font-medium">All</button>
+          <button onclick="filterProjects('ai')" id="filter-ai" class="filter-btn px-3 py-1 rounded text-zinc-400 hover:text-textMain">AI & Agents</button>
+          <button onclick="filterProjects('security')" id="filter-security" class="filter-btn px-3 py-1 rounded text-zinc-400 hover:text-textMain">Security & GRC</button>
+          <button onclick="filterProjects('platform')" id="filter-platform" class="filter-btn px-3 py-1 rounded text-zinc-400 hover:text-textMain">Platforms</button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Project 1: AI Security Posture -->
+        <div class="project-card security ai p-6 rounded-lg bg-panel border border-borderSubtle card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-medium">Security & AI Governance</span>
+              <span class="tag-mono text-zinc-400 text-[11px]">Production SaaS</span>
+            </div>
+            <h3 class="text-lg font-medium text-textMain mb-2">AI Security Posture Platform</h3>
+            <p class="text-xs sm:text-sm text-textMuted mb-4 leading-relaxed">
+              Enterprise evaluation platform assessing GenAI and agentic deployments across a 31-control V/C/R taxonomy and 7 regulatory standards (NIST AI RMF 1.0, ISO/IEC 42001, EU AI Act, OWASP LLM Top 10, MITRE ATLAS).
+            </p>
+            <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-l-2 border-brand/50 pl-3">
+              <li><strong class="text-textMain">Mathematical Risk Engine:</strong> Calibrated severity decay with Tier 1–3 weighting and Bayesian coverage-adjusted risk floors.</li>
+              <li><strong class="text-textMain">Deliverable Pipeline:</strong> Automated 12-slide McKinsey executive PPTX, serverless Puppeteer PDF, and 7 dual-format CSV/JSON GRC crosswalks.</li>
+              <li><strong class="text-textMain">Multi-Tenant Architecture:</strong> Neon PostgreSQL with row-level security (RLS), guest sandboxing, and Next.js 16 App Router.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-borderSubtle">
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Next.js 16</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">TypeScript</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Tailwind</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Drizzle ORM</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Neon PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Auto-Ontology -->
+        <div class="project-card ai platform p-6 rounded-lg bg-panel border border-borderSubtle card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-medium">Semantic Layer & NL-to-SQL</span>
+              <span class="tag-mono text-zinc-400 text-[11px]">Enterprise Engine</span>
+            </div>
+            <h3 class="text-lg font-medium text-textMain mb-2">NVIDIA Auto-Ontology Platform</h3>
+            <p class="text-xs sm:text-sm text-textMuted mb-4 leading-relaxed">
+              Full-stack enterprise semantic compiler translating natural language business queries into deterministic SQL across relational databases via NVIDIA NIM microservices and dynamic vector ontologies.
+            </p>
+            <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-l-2 border-cyan-500/50 pl-3">
+              <li><strong class="text-textMain">NVIDIA NIM Integration:</strong> Low-latency inference endpoints for schema introspection and semantic graph extraction.</li>
+              <li><strong class="text-textMain">Vectorized Semantics:</strong> PostgreSQL <code class="text-textMain font-mono">pgvector</code> indexing of table schemas, column metadata, and business domain terms.</li>
+              <li><strong class="text-textMain">High-Concurrency API:</strong> FastAPI async backend serving dual enterprise database targets with strict authorization boundaries.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-borderSubtle">
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">FastAPI</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Python</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">NVIDIA NIM</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">pgvector</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Next.js 16</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Agent-TPRM -->
+        <div class="project-card ai security p-6 rounded-lg bg-panel border border-borderSubtle card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag-mono px-2.5 py-0.5 rounded-full bg-brand-subtle border border-brand/40 text-brand-accent font-medium">Autonomous Agent GRC</span>
+              <span class="tag-mono text-zinc-400 text-[11px]">Enterprise Tooling</span>
+            </div>
+            <h3 class="text-lg font-medium text-textMain mb-2">Agentic Third-Party Risk Assessor</h3>
+            <p class="text-xs sm:text-sm text-textMuted mb-4 leading-relaxed">
+              Agentic Third-Party Risk Management (TPRM) system orchestrating LLM analysis, deterministic risk scoring, and human-in-the-loop validation against ISO 27001 Annex A.
+            </p>
+            <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-l-2 border-brand-accent/50 pl-3">
+              <li><strong class="text-textMain">Deterministic Risk Matrix:</strong> 3-stage pipeline generating a 2x2 Risk x Priority classification with zero hallucinated scoring.</li>
+              <li><strong class="text-textMain">Human-in-the-Loop Gates:</strong> Staged transition review requiring explicit operator verification before tier finalization.</li>
+              <li><strong class="text-textMain">Auditable State:</strong> Immutable append-only JSONL logging capturing all LLM prompts, raw outputs, and human sign-offs.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-borderSubtle">
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Claude API</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Pydantic</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Python</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">ISO 27001</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">JSONL Ledger</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Shadowbroker -->
+        <div class="project-card platform p-6 rounded-lg bg-panel border border-borderSubtle card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag-mono px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-300 font-medium">GEOINT & Cryptography</span>
+              <span class="tag-mono text-zinc-400 text-[11px]">Systems Architecture</span>
+            </div>
+            <h3 class="text-lg font-medium text-textMain mb-2">Shadowbroker Intelligence Engine</h3>
+            <p class="text-xs sm:text-sm text-textMuted mb-4 leading-relaxed">
+              Real-time global geospatial intelligence (GEOINT/OSINT) and decentralized communications platform built with high-performance vector rendering and cryptographic privacy primitives.
+            </p>
+            <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-l-2 border-purple-500/50 pl-3">
+              <li><strong class="text-textMain">Rust Privacy Core:</strong> High-performance cryptographic module implementing Messaging Layer Security (MLS, RFC 9420).</li>
+              <li><strong class="text-textMain">Spatial Visualization:</strong> MapLibre GL GPU-accelerated client rendering live telemetry and open-source intelligence overlays.</li>
+              <li><strong class="text-textMain">Native Desktop Shell:</strong> Tauri-based cross-platform distribution with zero-overhead memory footprint.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-borderSubtle">
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Rust</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">MLS RFC 9420</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">MapLibre GL</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">FastAPI</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Tauri</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: Citizen Dev -->
+        <div class="project-card ai platform p-6 rounded-lg bg-panel border border-borderSubtle card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag-mono px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-300 font-medium">AI-DLC Delivery Engine</span>
+              <span class="tag-mono text-zinc-400 text-[11px]">Developer Platform</span>
+            </div>
+            <h3 class="text-lg font-medium text-textMain mb-2">Citizen Dev Application Engine</h3>
+            <p class="text-xs sm:text-sm text-textMuted mb-4 leading-relaxed">
+              AI-DLC driven platform enabling enterprise stakeholders to specify, generate, verify, and launch compliant web applications without manual code authoring.
+            </p>
+            <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-l-2 border-blue-500/50 pl-3">
+              <li><strong class="text-textMain">Autonomous Scaffold:</strong> Generates Next.js 16, TypeScript, Tailwind, and Drizzle models directly from domain intent briefs.</li>
+              <li><strong class="text-textMain">TDD Enforcement:</strong> Red-Green-Refactor agent loop that writes failing unit tests prior to code synthesis.</li>
+              <li><strong class="text-textMain">Automated Governance:</strong> Built-in risk-tier assignment and architectural constraint validation on every change.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-borderSubtle">
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Next.js 16</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">React 19</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Clerk Auth</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Drizzle ORM</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">AI-DLC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: AntigravityBrain -->
+        <div class="project-card ai platform p-6 rounded-lg bg-panel border border-borderSubtle card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag-mono px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-medium">Multi-Agent Knowledge Graph</span>
+              <span class="tag-mono text-zinc-400 text-[11px]">Agent Architecture</span>
+            </div>
+            <h3 class="text-lg font-medium text-textMain mb-2">AntigravityMemory & Brain</h3>
+            <p class="text-xs sm:text-sm text-textMuted mb-4 leading-relaxed">
+              Multi-agent persistent memory architecture and knowledge graph connecting Antigravity IDE (Gemini), Hermes Agent, and Cursor into a synchronized local brain.
+            </p>
+            <ul class="text-xs text-zinc-300 space-y-2 mb-6 border-l-2 border-amber-500/50 pl-3">
+              <li><strong class="text-textMain">Zero-Cloud Local Sync:</strong> Direct bidirectional local file synchronization avoiding leaky third-party sync middleware.</li>
+              <li><strong class="text-textMain">Graph Knowledge Base:</strong> Obsidian wikilink taxonomy interlinking architecture ADRs, agent memories, and project registries.</li>
+              <li><strong class="text-textMain">Cryptographic Backup:</strong> Automated GPG-signed commit verification with Ed25519 authentication and git hygiene.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-borderSubtle">
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Python</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Obsidian API</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Graphify</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Ed25519 GPG</span>
+              <span class="tag-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700/60 text-zinc-300">Hermes MCP</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AIDLC TENETS SECTION -->
+    <section id="tenets" class="py-16 border-b border-borderSubtle">
+      <div class="mb-10">
+        <div class="tag-mono text-brand-accent uppercase tracking-wider mb-1">03 // Methodology & Philosophy</div>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-textMain">The Tenets of AI-Native Engineering</h2>
+        <p class="text-textMuted text-sm sm:text-base max-w-2xl mt-1">
+          As autonomous coding agents commoditize code authoring, the primary engineering constraint shifts decisively from <strong class="text-textMain font-medium">writing code</strong> to <strong class="text-textMain font-medium">intent specification, verification, and governance</strong>.
+        </p>
+      </div>
+
+      <!-- AIDLC 5-Phase Bar -->
+      <div class="p-6 rounded-lg bg-panel border border-borderSubtle mb-8">
+        <div class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-4">AIDLC 5-Phase Continuous Delivery Loop</div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+          <div class="p-3 rounded bg-zinc-900/60 border border-zinc-700/60">
+            <div class="text-[11px] font-mono text-brand-accent font-semibold">01. ANALYZE</div>
+            <div class="text-xs font-medium text-textMain mt-1">Requirements & Risk</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Given/When/Then, edge cases, risk profiling.</div>
+          </div>
+          <div class="p-3 rounded bg-zinc-900/60 border border-zinc-700/60">
+            <div class="text-[11px] font-mono text-brand-accent font-semibold">02. IDEATE</div>
+            <div class="text-xs font-medium text-textMain mt-1">Architecture & ADRs</div>
+            <div class="text-[11px] text-zinc-400 mt-1">OpenAPI specs, ADR trade-offs, schemas.</div>
+          </div>
+          <div class="p-3 rounded bg-zinc-900/60 border border-zinc-700/60">
+            <div class="text-[11px] font-mono text-brand-accent font-semibold">03. DEVELOP</div>
+            <div class="text-xs font-medium text-textMain mt-1">Test-First Loop</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Failing tests first, atomic diffs, zero hallucination.</div>
+          </div>
+          <div class="p-3 rounded bg-zinc-900/60 border border-zinc-700/60">
+            <div class="text-[11px] font-mono text-brand-accent font-semibold">04. LAUNCH</div>
+            <div class="text-xs font-medium text-textMain mt-1">Release Assurance</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Mutation testing, canary pipelines, gates.</div>
+          </div>
+          <div class="p-3 rounded bg-zinc-900/60 border border-zinc-700/60">
+            <div class="text-[11px] font-mono text-brand-accent font-semibold">05. CURATE</div>
+            <div class="text-xs font-medium text-textMain mt-1">Feedback & Drift</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Telemetry triage, doc drift fix, ruleset learning.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Operating Tenets Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">01</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Operating Model Over Tooling</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">AI in engineering is an operational process redesign, not an IDE extension purchase.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">02</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Verification Is the Constraint</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Authoring code is near-zero marginal cost; verification, validation, and review capacity are the true system bottlenecks.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">03</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Throughput Beats Output</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Flooding a repository with hundreds of agent-generated pull requests collapses throughput if review systems cannot verify them safely.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">04</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Governance Before Scale</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Establish risk tiers, review criteria, and CI gates before enabling autonomous developer agent execution across teams.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">05</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Measure Outcomes, Not Activity</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Discard lines of code (LOC) and PR counts; measure mean time to restore (MTTR), change failure rate (CFR), and customer-delivered capabilities.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">06</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Context Is the Compounding Asset</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Foundation models commoditize rapidly. Your team's durable competitive advantage is curated context: ADRs, test suites, and domain constraints.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">07</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Humans Own Merges</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Agents propose changes; authenticated, accountable engineers own merge approvals and production deployments.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">08</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Suspicious Peer Review</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">The standard for agent-written code is the team's standard for human-written code—applied with higher adversarial scrutiny for subtle hallucinations.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">09</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Agents Are Services</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Treat coding agents like distributed microservices: give them bounded contracts, authenticated scopes, state tracking, and rate limits.</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-panel border border-borderSubtle flex gap-4">
+          <span class="font-mono text-xs text-brand-accent font-semibold">10</span>
+          <div>
+            <div class="text-sm font-medium text-textMain">Baseline Before Adoption</div>
+            <div class="text-xs text-zinc-400 mt-1 leading-relaxed">Measure pre-AI delivery metrics (cycle time, change failure rate, escape defects) so ROI is anchored to verified telemetry.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TECHNICAL MATRIX & STACK -->
+    <section id="matrix" class="py-16 border-b border-borderSubtle">
+      <div class="mb-10">
+        <div class="tag-mono text-brand-accent uppercase tracking-wider mb-1">04 // Technology Matrix</div>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-textMain">Technical Stack & Domain Mastery</h2>
+        <p class="text-textMuted text-sm sm:text-base max-w-xl mt-1">
+          Enterprise platforms, languages, data stores, and regulatory frameworks exercised in production.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Category 1 -->
+        <div class="p-5 rounded-lg bg-panel border border-borderSubtle">
+          <div class="text-xs font-mono uppercase tracking-wider text-brand-accent font-semibold mb-3">AI & Autonomous Agents</div>
+          <ul class="text-xs text-zinc-300 space-y-2.5">
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Model Orchestration</span><span class="font-mono text-zinc-400">Claude, OpenAI, Gemini</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Enterprise Serving</span><span class="font-mono text-zinc-400">NVIDIA NIM, vLLM</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Agent Frameworks</span><span class="font-mono text-zinc-400">Hermes, MCP, LangChain</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Context Architecture</span><span class="font-mono text-zinc-400">RAG, Prompt Contracts</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Verification Loops</span><span class="font-mono text-zinc-400">Red-Green TDD</span></li>
+          </ul>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="p-5 rounded-lg bg-panel border border-borderSubtle">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-3">Security, GRC & Cryptography</div>
+          <ul class="text-xs text-zinc-300 space-y-2.5">
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">AI Risk Frameworks</span><span class="font-mono text-zinc-400">NIST AI RMF, ISO 42001</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Threat Taxonomies</span><span class="font-mono text-zinc-400">OWASP LLM 10, MITRE ATLAS</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Risk Modeling</span><span class="font-mono text-zinc-400">Bayesian Decay, Tier Weights</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Cryptography</span><span class="font-mono text-zinc-400">MLS (RFC 9420), Ed25519</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Security Posture</span><span class="font-mono text-zinc-400">Zero-Trust Cloud, RLS</span></li>
+          </ul>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="p-5 rounded-lg bg-panel border border-borderSubtle">
+          <div class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-3">Languages & Infrastructure</div>
+          <ul class="text-xs text-zinc-300 space-y-2.5">
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Core Languages</span><span class="font-mono text-zinc-400">TypeScript, Python, Rust, Go</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Web Architecture</span><span class="font-mono text-zinc-400">Next.js 16, React 19</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Data & Vectors</span><span class="font-mono text-zinc-400">PostgreSQL, pgvector, Neon</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Backend Services</span><span class="font-mono text-zinc-400">FastAPI, Drizzle, Node</span></li>
+            <li class="flex items-center justify-between"><span class="text-textMain font-medium">Cloud & CI/CD</span><span class="font-mono text-zinc-400">Docker, GitHub Actions, AWS</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CRYPTOGRAPHIC IDENTITY & GPG -->
+    <section id="verification" class="py-16">
+      <div class="mb-10">
+        <div class="tag-mono text-brand-accent uppercase tracking-wider mb-1">05 // Cryptographic Trust</div>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-textMain">Identity Verification & Public Keys</h2>
+        <p class="text-textMuted text-sm sm:text-base max-w-xl mt-1">
+          Public keys, signature fingerprints, and verified identities for authenticated communication.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Primary GPG Key -->
+        <div class="p-6 rounded-lg bg-panel border border-borderSubtle">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-mono font-medium text-textMain uppercase tracking-wider">Primary GPG Key (Ed25519)</span>
+            </div>
+            <span class="tag-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-medium text-xs">Active</span>
+          </div>
+
+          <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
+            Used for signing git commits, software releases, and architectural security assessments.
+          </p>
+
+          <div class="p-3 rounded bg-canvas border border-borderMedium font-mono text-xs text-textMain mb-4 break-all select-all flex items-center justify-between gap-2">
+            <span id="gpg-primary" class="text-zinc-200">21C0 EE42 BF2A C3AE BF91 F7AD CE1A DE02 C2BF EA6A</span>
+            <button onclick="copyToClipboard('21C0EE42BF2AC3AEBF91F7ADCE1ADE02C2BFEA6A', 'Primary GPG fingerprint copied')" class="text-zinc-400 hover:text-white p-1 transition-colors" title="Copy Fingerprint">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+            <span>Identity: Christian Lewis &lt;acrlewis1@gmail.com&gt;</span>
+            <span>Algorithm: EdDSA</span>
+          </div>
+        </div>
+
+        <!-- Keybase & Secondary Trust -->
+        <div class="p-6 rounded-lg bg-panel border border-borderSubtle">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+              <span class="text-xs font-mono font-medium text-textMain uppercase tracking-wider">Keybase Verified Proof</span>
+            </div>
+            <a href="keybase.txt" target="_blank" class="tag-mono text-brand-accent hover:underline text-xs font-medium">View Claim</a>
+          </div>
+
+          <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
+            Cryptographic ownership of this domain (<code class="text-textMain font-mono">acrlewis.github.io</code>) is proven on Keybase.
+          </p>
+
+          <div class="p-3 rounded bg-canvas border border-borderMedium font-mono text-xs text-textMain mb-4 break-all select-all flex items-center justify-between gap-2">
+            <span id="gpg-secondary" class="text-zinc-200">ADFA 75B7 66F8 21A2 7497 7426 C452 D643 0E7D B3E9</span>
+            <button onclick="copyToClipboard('ADFA 75B7 66F8 21A2 7497 7426 C452 D643 0E7D B3E9', 'Keybase GPG fingerprint copied')" class="text-zinc-400 hover:text-white p-1 transition-colors" title="Copy Fingerprint">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+            <a href="https://keybase.io/acrlewis" target="_blank" rel="noopener noreferrer" class="hover:text-textMain transition-colors">keybase.io/acrlewis</a>
+            <span>Proof: /keybase.txt</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT & ENGAGEMENT -->
+    <section id="contact" class="pt-10 border-t border-borderSubtle">
+      <div class="p-8 sm:p-10 rounded-xl bg-panel border border-borderMedium">
+        <div class="max-w-2xl">
+          <div class="tag-mono text-brand-accent uppercase tracking-wider mb-2">Initiate Contact</div>
+          <h2 class="text-xl sm:text-2xl font-medium tracking-tight text-textMain mb-3">
+            Available for Enterprise Architecture Advisories & Technical Deep-Dives
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6">
+            Whether evaluating AI security posture frameworks, designing autonomous agent execution pipelines, or reviewing enterprise data layers, reach out directly.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:acrlewis1@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-canvas hover:bg-neutral-200 text-xs font-mono font-medium transition-all shadow-md">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span>Send Message</span>
+            </a>
+
+            <button onclick="copyToClipboard('acrlewis1@gmail.com', 'Email copied: acrlewis1@gmail.com')" class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-borderMedium text-zinc-200 hover:text-white text-xs font-mono font-medium transition-all">
+              <span>Copy Email</span>
+            </button>
+
+            <a href="https://github.com/acrlewis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-zinc-400 hover:text-textMain text-xs font-mono transition-all">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-borderSubtle bg-panel/70 py-8 relative z-10 text-left">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded bg-white/[0.04] border border-borderSubtle flex items-center justify-center font-mono text-[10px] text-zinc-300 font-semibold">
+          CL
+        </div>
+        <div class="text-xs text-zinc-400">
+          © <span id="current-year">2026</span> Christian Lewis · Principal Architect
+        </div>
+      </div>
+
+      <div class="text-[11px] font-mono text-zinc-400 flex flex-wrap items-center gap-4">
+        <span>Hosted on GitHub Pages</span>
+        <span>·</span>
+        <span>Zero-tracking static build</span>
+        <span>·</span>
+        <a href="#overview" class="hover:text-zinc-200 transition-colors">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Script -->
+  <script>
+    // Set dynamic year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Clipboard Copy Helper with Toast
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(textArea);
+      }
+
+      showToast(message || 'Copied to clipboard');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-12', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
+      }, 2600);
+    }
+
+    // Project Category Filtering
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      // Update button active state
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-white/[0.10]', 'text-textMain', 'font-medium');
+        btn.classList.add('text-zinc-400');
+      });
+      const activeBtn = document.getElementById('filter-' + category);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-zinc-400');
+        activeBtn.classList.add('bg-white/[0.10]', 'text-textMain', 'font-medium');
+      }
+
+      // Filter cards
+      cards.forEach(card => {
+        if (category === 'all' || card.classList.contains(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
