@@ -1,6 +1,6 @@
 # Christian Lewis — Portfolio & Systems Architecture
 
-Personal website and architectural portfolio for **Christian Lewis**, Principal Architect at EVOTEK.
+Personal website and architectural portfolio for **Christian Lewis**, Principal Architect (former GitHub, Pivotal).
 
 Hosted on GitHub Pages at [acrlewis.github.io](https://acrlewis.github.io/).
 
